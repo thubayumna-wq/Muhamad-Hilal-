@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Kreatif | Profesional & Artistik</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #00d2ff;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* --- Scroll Progress Bar --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            z-index: 9999;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- Background Animation --- */
+        .bg-blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(100%, 50%); }
+        }
+
+        /* --- Global Styles --- */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            text-align: center;
+            align-items: center;
+        }
+
+        .hero-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-cta {
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        /* --- Glass Cards --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* --- Keahlian & Portfolio Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .exp-box {
+            border-left: 3px solid var(--primary);
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+    <div class="bg-blob"></div>
+
+    <section id="hero">
+        <div class="hero-tag">Tersedia untuk Mural & Desain</div>
+        <h1 class="hero-title">Seniman Visual & <br><span style="color:var(--accent)">UI Designer.</span></h1>
+        <p class="hero-desc">Menggabungkan estetika tradisional dengan presisi digital untuk menciptakan pengalaman visual yang tak terlupakan.</p>
+        <a href="#profil" class="btn-cta">Jelajahi Profil</a>
+    </section>
+
+    <section id="profil" class="reveal">
+        <h2>Tentang Saya</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <i class="fas fa-graduation-cap skill-icon"></i>
+                <h3>Pendidikan</h3>
+                <p>Alumni dari <b>MA Assanusiyah</b>, tempat saya mengasah disiplin dan nilai-nilai kreativitas awal.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-palette skill-icon"></i>
+                <h3>Hobi</h3>
+                <p><b>Menggambar</b> bukan sekadar hobi, tapi cara saya menerjemahkan isi pikiran ke dalam bentuk visual yang bermakna.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pengalaman" class="reveal">
+        <h2>Pengalaman Kerja</h2>
+        <div class="glass-card">
+            <div class="exp-box">
+                <h3 style="color: var(--accent);">PT Buana Kaos</h3>
+                <p>Bekerja di industri tekstil profesional, mengelola kualitas desain dan memahami dinamika produksi kaos berskala besar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="keahlian" class="reveal">
+        <h2>Keahlian & Kemampuan</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <i class="fas fa-pencil-alt skill-icon"></i>
+                <h4>Sketsa & Seni</h4>
+                <p>Sketsa wajah realis, Mural dinding, dan Kaligrafi estetis.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-pen-nib skill-icon"></i>
+                <h4>Digital Design</h4>
+                <p>Penyusunan aset vektor menggunakan <b>Corel Draw</b>.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fab fa-figma skill-icon"></i>
+                <h4>UI/UX Design</h4>
+                <p>Perancangan antarmuka pengguna yang modern melalui <b>Figma</b>.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Portofolio Saya. Dibuat dengan dedikasi artistik.</p>
+    </footer>
+
+    <script>
+        // 1. Scroll Progress Bar
+        window.onscroll = function() { updateProgressBar() };
+
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        }
+
+        // 2. Reveal Animation on Scroll
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
